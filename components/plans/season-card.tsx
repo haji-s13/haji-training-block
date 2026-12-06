@@ -51,7 +51,7 @@ export function SeasonCard() {
 
         <div className="grid grid-cols-2 gap-4 md:max-w-xl">
           <div className="flex min-w-0 flex-col gap-2">
-            <Label htmlFor="season-start" className="flex flex-wrap items-baseline gap-x-2">Start <span className="font-extralight text-muted-foreground">from its Monday</span></Label>
+            <Label htmlFor="season-start" className="flex flex-wrap items-baseline gap-x-2">Start <span className="font-extralight text-muted-foreground">week 1 starts that Monday, or the next one</span></Label>
             <Input id="season-start" type="date" value={s.startDate} onChange={(e) => { const v = e.target.value; if (v) update((cur) => ({ startDate: v, ...(cur.endDate <= v && { endDate: defaultEnd(v) }) })); }} />
           </div>
           <div className="flex min-w-0 flex-col gap-2">

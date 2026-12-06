@@ -53,19 +53,25 @@ export function mondayOf(d: Date): Date {
   return m;
 }
 
+/** Monday on or after a date: where a season starting that day begins week 1. */
+export function seasonMonday(d: Date): Date {
+  const m = mondayOf(d);
+  return m.getTime() < new Date(d).setHours(12, 0, 0, 0) ? addDays(m, 7) : m;
+}
+
 export const addDays = (d: Date, n: number) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const dayIndex = (a: Date, b: Date) => Math.round((b.getTime() - a.getTime()) / 86400000);
 
 /** A default end date: Sunday of week 12. */
 export function defaultEnd(startDate: string): string {
-  const s = mondayOf(parseDate(startDate) || parseDate(nextMonday())!);
+  const s = seasonMonday(parseDate(startDate) || parseDate(nextMonday())!);
   return isoDate(addDays(s, 12 * 7 - 1));
 }
 
 export const newId = () => Math.random().toString(36).slice(2, 10);
 
 export function buildCalendar(startDate: string, endDate: string, races: Race[], vacations: Vacation[]): Calendar {
-  const start = mondayOf(parseDate(startDate) || parseDate(nextMonday())!);
+  const start = seasonMonday(parseDate(startDate) || parseDate(nextMonday())!);
   const endRaw = parseDate(endDate) || addDays(start, 12 * 7 - 1);
   const n = Math.min(MAX_WEEKS, Math.max(MIN_WEEKS, Math.floor(dayIndex(start, endRaw) / 7) + 1));
 
