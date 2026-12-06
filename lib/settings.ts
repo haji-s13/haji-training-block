@@ -3,7 +3,7 @@ import { defaultHyrox, normalizeHyrox, type HyroxSettings } from "./hyrox";
 import { defaultLifting, normalizeLifting, type LiftSettings } from "./lifting";
 import { defaultNutrition, normalizeNutrition, type NutritionSettings } from "./nutrition";
 import { normalizeCompleted, type Completed } from "./completed";
-import { addDays, defaultEnd, mondayOf, newId, type Race, type Vacation } from "./calendar";
+import { addDays, defaultEnd, mondayOf, newId, seasonMonday, type Race, type Vacation } from "./calendar";
 import { isoDate, parseDate } from "./format";
 import { buildModel } from "./vdot";
 
@@ -133,7 +133,7 @@ export function normalizeSettings(raw: unknown): Settings {
   const raw0 = (raw && typeof raw === "object" ? raw : {}) as Partial<Settings> & { hyrox?: { finalWeek?: string; raceDay?: number } };
   if (!raw0.endDate) s.endDate = defaultEnd(s.startDate);
   if (!Array.isArray(raw0.races)) {
-    const wk12 = mondayOf(parseDate(s.startDate) || new Date());
+    const wk12 = seasonMonday(parseDate(s.startDate) || new Date());
     s.races = raw0.hyrox?.finalWeek === "race" || raw0.finalWeek === "race" || !raw0.hyrox
       ? [{ id: newId(), date: isoDate(addDays(wk12, 11 * 7 + (raw0.hyrox?.raceDay ?? 5))), name: raw0.hyrox ? "HYROX race" : "Race", kind: raw0.hyrox ? "hyrox" : "run" }]
       : [];
