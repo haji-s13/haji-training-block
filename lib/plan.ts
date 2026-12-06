@@ -397,12 +397,11 @@ const AM_FORMATS: Fmt[] = [
   { km: 3, rec: 90, lo: 3, hi: 5 },
   { sec: 480, rec: 60, lo: 3, hi: 6 },
 ];
-// Evening: short reps, 400–1000 m, 1 min or 45/15, at threshold. Never longer than 1 km.
+// Evening: short reps, 400–1000 m, or 1 min, at threshold. Never longer than 1 km.
 const PM_FORMATS: Fmt[] = [
   { km: 1, rec: 60, lo: 6, hi: 12 },
   { km: 0.4, rec: 30, lo: 15, hi: 25 },
   { sec: 60, rec: 30, lo: 10, hi: 20 },
-  { sec: 45, rec: 15, lo: 15, hi: 25 },
 ];
 
 // VO2max intervals (Jack Daniels' I pace, roughly 3k–5k race pace): 3–5 min reps, recovery about equal to the
